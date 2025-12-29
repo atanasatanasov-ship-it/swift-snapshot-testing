@@ -449,7 +449,7 @@ public func verifySnapshot<Value, Format>(
         fileURLWithPath: snapshotDirectory ?? ProcessInfo.processInfo.environment["SNAPSHOT_ARTIFACTS"]
           ?? NSTemporaryDirectory(), isDirectory: true
       )
-      let artifactsSubUrl = artifactsUrl.appendingPathComponent(fileName)
+      let artifactsSubUrl = artifactsUrl
       try fileManager.createDirectory(at: artifactsSubUrl, withIntermediateDirectories: true)
       
       func artifactFileURL(for artifactType: ArtifactType) -> String {
@@ -461,8 +461,6 @@ public func verifySnapshot<Value, Format>(
       
       let failedSnapshotFileUrl = artifactsSubUrl.appendingPathComponent(artifactFileURL(for: .failure))
       try snapshotting.diffing.toData(diffable).write(to: failedSnapshotFileUrl)
-      let referenceSnapshotFileURL = artifactsSubUrl.appendingPathComponent(artifactFileURL(for: .reference))
-      try snapshotting.diffing.toData(reference).write(to: referenceSnapshotFileURL)
       
       if let diffValue {
         let diffFileURL = artifactsSubUrl.appendingPathComponent(artifactFileURL(for: .diff))
